@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué te pasa?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Pantalla 1: Código de acceso -->
+    <div id="pantalla1" class="pantalla activa">
+        <div class="contenedor-codigo">
+            <h1>Introduce el código</h1>
+            <input type="text" id="codigoInput" placeholder="Código..." maxlength="10">
+            <button onclick="verificarCodigo()">Entrar</button>
+            <p id="mensaje-error" class="error"></p>
+        </div>
+    </div>
+
+    <!-- Pantalla 2: Pregunta con botones -->
+    <div id="pantalla2" class="pantalla">
+        <div class="contenedor-pregunta">
+            <h1 id="pregunta">¿Qué te pasa?</h1>
+            <div class="contenedor-botones">
+                <button id="botonVerde" class="boton boton-verde" onclick="presionarVerde()">pues...</button>
+                <button id="botonRojo" class="boton boton-rojo" onmouseover="escaparRojo()" onclick="escaparRojo()">nd</button>
+            </div>
+            <p id="contador" class="contador"></p>
+        </div>
+    </div>
+
+    <!-- Pantalla 3: Texto para escribir -->
+    <div id="pantalla3" class="pantalla">
+        <div class="imagenes-laterales izquierda">
+            <img src="img/img1.png" alt="Imagen 1">
+            <img src="img/img2.png" alt="Imagen 2">
+            <img src="img/img3.png" alt="Imagen 3">
+            <img src="img/img4.png" alt="Imagen 4">
+        </div>
+        <div class="contenedor-texto">
+            <h1 id="titulo-pantalla3">Sorprendeme</h1>
+            <textarea id="textArea" placeholder=":)"></textarea>
+            <button onclick="enviarTexto()">Enviar</button>
+            <p id="confirmacion" class="confirmacion"></p>
+        </div>
+        <div class="imagenes-laterales derecha">
+            <img src="img/img4.png" alt="Imagen 4">
+            <img src="img/img3.png" alt="Imagen 3">
+            <img src="img/img2.png" alt="Imagen 2">
+            <img src="img/img1.png" alt="Imagen 1">
+        </div>
+    </div>
+
+    <!-- Pantalla 4: Mostrar lo enviado (para código fernandez) -->
+    <div id="pantalla4" class="pantalla">
+        <div class="contenedor-resultado">
+            <h1>Lo que compartiste:</h1>
+            <div class="resultado-texto">
+                <p id="textoMostrado"></p>
+            </div>
+            <button onclick="irAPantalla(1)">Volver al inicio</button>
+        </div>
+    </div>
+
+    <!-- Pantalla 5: Pantalla especial para fernandez -->
+    <div id="pantalla5" class="pantalla">
+        <div class="contenedor-fernandez">
+            <h1>Mensaje enviado ✨</h1>
+            <div class="resultado-fernandez">
+                <p id="textoFernandez"></p>
+            </div>
+            <button onclick="irAPantalla(1)">Volver al inicio</button>
+        </div>
+    </div>
+
+    <!-- Pantalla 6: Ver mensajes de fernandez -->
+    <div id="pantalla6" class="pantalla">
+        <div class="contenedor-mensajes-global">
+            <h1>Mensajes compartidos 💬</h1>
+            <div id="contenedorMensajes" class="contenedor-mensajes">
+                <!-- Los mensajes se cargarán aquí -->
+            </div>
+            <button onclick="irAPantalla(3)">Agregar nuevo mensaje</button>
+            <button onclick="irAPantalla(1)" class="btn-volver">Volver al inicio</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
